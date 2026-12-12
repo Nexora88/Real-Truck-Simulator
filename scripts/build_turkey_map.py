@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-BBOX = "40.35,28.40,41.50,33.20"
+BBOX = "39.60,28.40,41.50,33.20"
 QUERY = f"""[out:json][timeout:120];
 (
   way["highway"~"motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary"]({BBOX});

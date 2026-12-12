@@ -20,7 +20,7 @@ jobs:
         run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.head_ref || 'main' }}
           fetch-depth: 1
       - name: Build real Turkey road network from OpenStreetMap
         run: python3 scripts/build_turkey_map.py

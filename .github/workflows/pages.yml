@@ -47,6 +47,8 @@ jobs:
           echo $! >/tmp/rts-http.pid
           for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           npm run test:browser
+      - name: Remove test-only dependencies from published site
+        run: rm -rf node_modules
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

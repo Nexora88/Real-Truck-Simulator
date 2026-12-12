@@ -8,14 +8,18 @@ async function smoke(name, contextOptions) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
   page.on('pageerror', error => failures.push(`${name}: ${error.message}`));
+  const mapResponse = page.waitForResponse(response => response.url().endsWith('/assets/turkey-roads.json'), { timeout: 45000 });
   const assetResponse = page.waitForResponse(
     response => response.url().endsWith('/assets/semi-truck.glb'),
     { timeout: 45000 }
   );
   await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
   await page.locator('#game canvas').waitFor({ state: 'attached', timeout: 20000 });
+  const map = await mapResponse;
+  if (!map.ok()) throw new Error(`${name}: Turkey OSM map returned ${map.status()}`);
   const response = await assetResponse;
   if (!response.ok()) throw new Error(`${name}: GLB request returned ${response.status()}`);
+  await page.locator('#map-attribution').waitFor({ state: 'visible', timeout: 30000 });
   await page.locator('#start').click();
   await page.waitForFunction(
     () => document.querySelector('#toast')?.textContent.includes('Gerçek 3D tır modeli yüklendi'),

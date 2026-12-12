@@ -48,8 +48,8 @@ export async function loadTurkeyRoadNetwork(scene) {
   };
   // Local equirectangular projection: the selected corridor fits the current playable scene.
   const project = ([lon, lat]) => ({
-    x: (lat - 40.60) * 120,
-    z: -(lon - 30.00) * 120
+    x: (lat - 41.00) * 120,
+    z: -(lon - 29.00) * 120
   });
   let count = 0;
   for (const road of data.roads) {

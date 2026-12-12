@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-const $=id=>document.getElementById(id),scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc2d3);scene.fog=new THREE.Fog(0x9fc2d3,90,390);
+import { loadTurkeyRoadNetwork } from './turkey-map.js';
+const $=id=>document.getElementById(id),scene=new THREE.Scene();loadTurkeyRoadNetwork(scene).catch(error=>{console.error('Turkey OSM map unavailable',error);toast('Türkiye yol verisi yüklenemedi')});scene.background=new THREE.Color(0x9fc2d3);scene.fog=new THREE.Fog(0x9fc2d3,90,390);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,650),renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;$('game').appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe7f2ff,0x4c5940,1.65));const sun=new THREE.DirectionalLight(0xffe5c1,3.1);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;sun.shadow.bias=-.00018;scene.add(sun);
 const M=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});

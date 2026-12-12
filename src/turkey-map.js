@@ -1,16 +1,15 @@
 import * as THREE from 'three';
 
 const WIDTHS = {
-  motorway: 7.8, motorway_link: 5.5,
-  trunk: 7.0, trunk_link: 5.2,
-  primary: 6.0, primary_link: 4.6,
-  secondary: 5.2, secondary_link: 4.2,
-  tertiary: 4.2
+  motorway: 3.6, motorway_link: 2.7,
+  trunk: 3.4, trunk_link: 2.7,
+  primary: 3.1, primary_link: 2.6,
+  secondary: 2.8, secondary_link: 2.4,
+  tertiary: 2.3
 };
 
-function roadMesh(points, width, material) {
-  const vertices = [];
-  const indices = [];
+function appendRoad(buffers, points, width) {
+  const base = buffers.vertices.length / 3;
   for (let i = 0; i < points.length; i++) {
     const p = points[i];
     const before = points[Math.max(0, i - 1)];
@@ -20,17 +19,23 @@ function roadMesh(points, width, material) {
     const length = Math.hypot(dx, dz) || 1;
     const nx = -dz / length * width / 2;
     const nz = dx / length * width / 2;
-    vertices.push(p.x + nx, 0.035, p.z + nz, p.x - nx, 0.035, p.z - nz);
+    buffers.vertices.push(p.x + nx, 0.035, p.z + nz, p.x - nx, 0.035, p.z - nz);
     if (i > 0) {
-      const a = (i - 1) * 2, b = i * 2;
-      indices.push(a, b, a + 1, b, b + 1, a + 1);
+      const a = base + (i - 1) * 2, b = base + i * 2;
+      buffers.indices.push(a, b, a + 1, b, b + 1, a + 1);
     }
   }
+}
+
+function buildRoadMesh(buffers, material) {
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-  geometry.setIndex(indices);
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(buffers.vertices, 3));
+  geometry.setIndex(buffers.indices);
   geometry.computeVertexNormals();
-  return new THREE.Mesh(geometry, material);
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.frustumCulled = true;
+  mesh.receiveShadow = true;
+  return mesh;
 }
 
 export async function loadTurkeyRoadNetwork(scene) {
@@ -46,11 +51,12 @@ export async function loadTurkeyRoadNetwork(scene) {
     secondary: new THREE.MeshStandardMaterial({ color: 0x575753, roughness: .98 }),
     tertiary: new THREE.MeshStandardMaterial({ color: 0x62615b, roughness: 1 })
   };
-  // Local equirectangular projection: the selected corridor fits the current playable scene.
+  // About 0.39 world units per real metre; route begins at the Istanbul city centre.
   const project = ([lon, lat]) => ({
-    x: (lat - 41.00) * 120,
-    z: -(lon - 29.00) * 120
+    x: (lat - 41.0082) * 430,
+    z: -(lon - 28.9784) * 430
   });
+  const buffers = Object.fromEntries(Object.keys(materials).map(key => [key, { vertices: [], indices: [] }]));
   let count = 0;
   for (const road of data.roads) {
     const category = road.class.startsWith('motorway') ? 'motorway'
@@ -59,17 +65,37 @@ export async function loadTurkeyRoadNetwork(scene) {
       : road.class.startsWith('secondary') ? 'secondary' : 'tertiary';
     const points = road.points.map(project);
     if (points.length < 2) continue;
-    const mesh = roadMesh(points, WIDTHS[road.class] || WIDTHS[category], materials[category]);
-    mesh.userData = { osmWayId: road.id, name: road.name, highway: road.class };
-    mesh.receiveShadow = true;
-    group.add(mesh);
+    appendRoad(buffers[category], points, WIDTHS[road.class] || WIDTHS[category]);
     count++;
   }
+  // Merge all OSM ways by road class: five draw calls instead of ~100,000.
+  for (const category of Object.keys(buffers)) {
+    if (buffers[category].indices.length) group.add(buildRoadMesh(buffers[category], materials[category]));
+  }
+
+  let routeCurve = null;
+  let routeLengthMeters = 0;
+  if (data.route?.points?.length >= 2) {
+    const routePoints = data.route.points.map(([lon, lat]) => {
+      const p = project([lon, lat]);
+      return new THREE.Vector3(p.x, 0.10, p.z);
+    });
+    routeCurve = new THREE.CatmullRomCurve3(routePoints, false, 'centripetal');
+    routeLengthMeters = Number(data.route.distance_m) || 0;
+    const routeLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(routeCurve.getPoints(Math.max(300, routePoints.length * 2))),
+      new THREE.LineDashedMaterial({ color: 0xf3c96c, dashSize: 1.5, gapSize: 1.1, transparent: true, opacity: .9 })
+    );
+    routeLine.computeLineDistances();
+    routeLine.frustumCulled = false;
+    group.add(routeLine);
+  }
+
   scene.add(group);
-  console.info(`Loaded ${count} OpenStreetMap road segments for ${data.region.join(', ')}`);
+  console.info(`Loaded ${count} OSM road segments; route ${data.route?.name || 'not available'}`);
   const badge = document.createElement('div');
   badge.id = 'map-attribution';
-  badge.textContent = 'Harita: © OpenStreetMap katkıcıları · İstanbul–Ankara koridoru';
+  badge.textContent = 'Harita: © OpenStreetMap katkıcıları · ODbL-1.0 · İstanbul–Ankara';
   document.body.appendChild(badge);
-  return { group, count, metadata: data };
+  return { group, count, metadata: data, routeCurve, routeLengthMeters };
 }

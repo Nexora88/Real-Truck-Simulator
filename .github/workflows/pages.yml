@@ -15,6 +15,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download CC0 European tractor and trailer model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://www.innerscene.com/api/library/semi-tractor-and-box-trailer-bc0bdac8/download" \
+            --output assets/semi-truck.glb
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("assets/semi-truck.glb")
+          data = p.read_bytes()
+          if len(data) < 100_000 or data[:4] != b"glTF":
+              raise SystemExit("Downloaded asset is not a valid binary glTF file")
+          print(f"Bundled truck asset: {len(data):,} bytes")
+          PY
+          sha256sum assets/semi-truck.glb | tee assets/semi-truck.sha256
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

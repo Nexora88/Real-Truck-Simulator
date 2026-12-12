@@ -5,11 +5,13 @@ Mobil ve masaüstü tarayıcılar için Three.js tabanlı 3D tır sürüş oyunu
 
 ## Grafik ve varlık kaynakları
 
-Grafik materyalleri ve lisans kayıtları için [ASSET_CREDITS.md](./ASSET_CREDITS.md) dosyasına bakın. Mevcut yüzey dokuları oyun içinde prosedürel üretilir; üçüncü taraf GLB modellerinin tamamı henüz oyuna eklenmiş değildir.
+Grafik materyalleri ve lisans kayıtları için [ASSET_CREDITS.md](./ASSET_CREDITS.md) dosyasına bakın. Ana çekici+dorse modeli CC0 lisanslı GLB olarak GitHub Pages derlemesinde indirilir, doğrulanır ve `assets/semi-truck.glb` yolundan oyuna yüklenir. Yol ve çevre ayrıntılarının bir bölümü RTS tarafından prosedürel üretilir.
 
 ## Özellikler
 - Avrupa tipi çekici ve bağlı dorse
-- Kokpit, takip ve yan takip kamera modları
+- Kokpit HUD katmanı, takip ve yan takip kamera modları
+- CC0 lisanslı gerçek GLB çekici+dorse varlığı (Pages derlemesinde indirilip SHA-256 ile doğrulanır)
+- Yol kenarı depo/bina kümeleri ve aydınlatma direkleri
 - Dokunmatik gaz, fren ve direksiyon kontrolleri
 - Korna sesi ve selektör efekti
 - Yolda ilerleyen trafik araçları
@@ -20,7 +22,7 @@ Grafik materyalleri ve lisans kayıtları için [ASSET_CREDITS.md](./ASSET_CREDI
 ## GitHub Pages
 Repository → Settings → Pages → Build and deployment bölümünde Deploy from a branch seç. Branch: main, folder: /(root) ve Save. Yayın adresi: https://nexora88.github.io/Real-Truck-Simulator/
 
-Bu prototip Three.js r170 modülünü jsDelivr CDN üzerinden yükler; ilk açılışta internet gerekir. Tam çevrimdışı sürüm için Three.js dosyası sonraki adımda vendor klasörüne alınabilir.
+Three.js r170 modülleri jsDelivr CDN üzerinden yüklenir; ilk açılışta internet gerekir. Ana tır modeli dağıtım derlemesinde `assets/semi-truck.glb` olarak paketlenir. Masaüstü ve Android cihaz testleri tamamlanmadan sürüm üretim kalitesinde kabul edilmez.
 
 ## Kontroller
 - PC: W / ↑ gaz, S / ↓ fren, A-D / ← → direksiyon

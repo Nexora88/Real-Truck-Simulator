@@ -2,6 +2,11 @@
 
 Mobil ve masaüstü tarayıcılar için Three.js tabanlı 3D tır sürüş oyunu.
 
+
+## Grafik ve varlık kaynakları
+
+Grafik materyalleri ve lisans kayıtları için [ASSET_CREDITS.md](./ASSET_CREDITS.md) dosyasına bakın. Mevcut yüzey dokuları oyun içinde prosedürel üretilir; üçüncü taraf GLB modellerinin tamamı henüz oyuna eklenmiş değildir.
+
 ## Özellikler
 - Avrupa tipi çekici ve bağlı dorse
 - Kokpit, takip ve yan takip kamera modları
@@ -23,4 +28,4 @@ Bu prototip Three.js r170 modülünü jsDelivr CDN üzerinden yükler; ilk açı
 - Mobil: ekrandaki gaz, fren, sağ-sol ve işlev düğmeleri
 
 ## Geliştirme notu
-Bu ilk oynanabilir prototiptir. Gerçekçi araç fiziği, gelişmiş trafik AI, kayıt sistemi, hasar, görev seçimi ve lisanslı ayrıntılı 3D modeller sonraki sürümlerde geliştirilecektir.
+Bu, geliştirilmeye devam eden oynanabilir bir prototiptir. Son güncellemede PBR benzeri boya/cam/metal materyalleri, prosedürel asfalt-çim dokuları, daha yüksek çözünürlüklü gölge haritası ve çekici/dorse detayları eklendi. Gerçekçi araç fiziği, gelişmiş trafik AI, kayıt sistemi, hasar, görev seçimi ve lisanslı ayrıntılı 3D modeller sonraki sürümlerde geliştirilecektir.

@@ -31,3 +31,12 @@ Three.js r170 modülleri jsDelivr CDN üzerinden yüklenir; ilk açılışta int
 
 ## Geliştirme notu
 Bu, geliştirilmeye devam eden oynanabilir bir prototiptir. Son güncellemede PBR benzeri boya/cam/metal materyalleri, prosedürel asfalt-çim dokuları, daha yüksek çözünürlüklü gölge haritası ve çekici/dorse detayları eklendi. Gerçekçi araç fiziği, gelişmiş trafik AI, kayıt sistemi, hasar, görev seçimi ve lisanslı ayrıntılı 3D modeller sonraki sürümlerde geliştirilecektir.
+
+
+## Türkiye harita verisi
+
+Oynanabilir ilk bölge İstanbul–Kocaeli–Sakarya–Düzce–Bolu–Ankara koridorudur. Yol geometrileri dağıtım sırasında OpenStreetMap Overpass API üzerinden `scripts/build_turkey_map.py` ile alınır ve `assets/turkey-roads.json` dosyasına dönüştürülür. OSM yol ağı `src/turkey-map.js` ile Three.js sahnesine aktarılır. Veri lisansı ODbL-1.0; ekranda ve dağıtım kredilerinde © OpenStreetMap contributors atfı gösterilir. Harita kapsamı tüm Türkiye değildir; ilk bölgesel kesittir.
+
+## Kokpit
+
+Kokpit görünümünde gösterge paneli, direksiyon, vites kolu, havalandırma, cam çerçevesi ve yan aynalar Three.js 3D geometrileriyle oluşturulur (`src/cockpit-3d.js`). Bu iç mekân henüz lisanslı, fotogerçekçi bir üretici kabin modeli değildir; fiziksel modelleme ve araçla hizalama çalışması devam etmektedir.

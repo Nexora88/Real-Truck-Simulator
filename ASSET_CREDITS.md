@@ -1,31 +1,38 @@
 # RTS — Asset sources and licence register
 
-This register distinguishes **assets currently implemented in the game** from **open libraries reviewed for future integration**. A library being listed here does not mean its entire catalogue has been downloaded or bundled.
+This register separates original RTS code from third-party files actually bundled into the deployed game.
 
-## Currently used
+## Bundled third-party assets
 
-| Component | Use in RTS | Licence / source |
+| Asset | Purpose | Licence | Source |
+|---|---|---|---|
+| Semi tractor and box trailer (cab-over European-style tractor, 3 axles on tractor and trailer) | Main player vehicle and trailer | CC0 1.0 | https://www.innerscene.com/tools/library/3d-parts/semi-tractor-and-box-trailer-bc0bdac8 |
+
+The GitHub Pages build downloads the exact GLB into `assets/semi-truck.glb`, validates the binary glTF header and records its SHA-256 in `assets/semi-truck.sha256`. The game loads this local bundled file through Three.js GLTFLoader. The model is not represented as an original RTS mesh.
+
+## Runtime libraries
+
+| Component | Use | Licence / source |
 |---|---|---|
-| Three.js r170 | WebGL rendering engine, loaded from jsDelivr | MIT — https://github.com/mrdoob/three.js/blob/dev/LICENSE |
-| Road and grass surface maps | Procedurally generated at runtime with CanvasTexture; no third-party image copied | Original RTS code |
-| Truck, trailer, wheels, roadside trees and traffic | Procedurally assembled Three.js geometry in `src/game.js` | Original RTS code |
+| Three.js r170 | WebGL rendering engine and GLTFLoader, loaded from jsDelivr | MIT — https://github.com/mrdoob/three.js/blob/dev/LICENSE |
 
-## Open asset libraries reviewed
+## Original RTS content
 
-- **Poly Haven** — CC0 models, PBR textures and HDRIs: https://polyhaven.com/
-- **ambientCG** — CC0 PBR materials, decals and HDRIs: https://ambientcg.com/
-- **Kenney** — many game asset packs are CC0; verify the specific pack page: https://kenney.nl/assets
-- **Quaternius** — free game-ready 3D packs; verify the licence on the selected pack: https://quaternius.com/
-- **3D Valley** — search catalogue for CC0 models, textures, HDRIs and audio; use each asset's source and licence metadata: https://3dvalley.com/library
+- Procedural asphalt and grass textures.
+- Road markings, lamp posts, roadside buildings and remaining scenery geometry.
+- Game logic, mission UI, vehicle controls, traffic behaviour, audio cues and HUD.
 
-## Integration policy
+## Licence and provenance policy
 
-1. Only bundle a file after checking its individual source page and licence.
-2. Keep the original author, source URL, licence identifier and any attribution text beside each imported asset.
-3. Prefer CC0 assets for redistribution in this public repository. Do not assume every item on a multi-licence catalogue is CC0.
-4. Optimise GLB geometry and texture resolution for mobile GPUs; keep a low-memory fallback.
-5. Record file hashes when binary assets are added.
+1. The selected Innerscene model page identifies the file as an original model dedicated under CC0 1.0.
+2. Keep the source URL, licence, downloaded binary and SHA-256 manifest together in the deployed artifact.
+3. Do not imply that a third-party model was authored by RTS.
+4. If the upstream download becomes unavailable or the file fails validation, the Pages build must fail rather than silently publish a game missing its primary vehicle asset.
+5. Mobile performance and in-browser rendering still require device testing; a successful deployment alone is not a performance certification.
 
-## Current limitation
+## Verification status
 
-The current visual upgrade improves materials and geometry procedurally. This commit does **not** claim that third-party truck or scenery GLB packs have already been downloaded and bundled. The reviewed libraries above are candidate sources; the next asset pass should select specific compatible truck, roadside, service-station and environment files with per-file licence records.
+- Source page and CC0 licence checked on 2026-12-12.
+- Build-time binary download and SHA-256 validation: pending next GitHub Actions run.
+- Desktop browser test: pending.
+- Android browser test: pending.

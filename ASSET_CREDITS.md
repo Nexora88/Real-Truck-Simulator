@@ -36,3 +36,15 @@ The GitHub Pages build downloads the exact GLB into `assets/semi-truck.glb`, val
 - Build-time binary download and SHA-256 validation: pending next GitHub Actions run.
 - Desktop browser test: pending.
 - Android browser test: pending.
+
+
+## OpenStreetMap Türkiye yol ağı
+
+- Kaynak: OpenStreetMap contributors, Overpass API üzerinden seçilmiş İstanbul–Kocaeli–Sakarya–Düzce–Bolu–Ankara koridoru.
+- Lisans: Open Database License (ODbL) 1.0.
+- Atıf: © OpenStreetMap contributors. Oyun içi harita katmanında gösterilir.
+- Derleme: `scripts/build_turkey_map.py` ile dağıtım sırasında `assets/turkey-roads.json` üretilir.
+
+## 3D kokpit
+
+- `src/cockpit-3d.js`: Three.js ile oluşturulmuş özgün prosedürel 3D kokpit geometrileri. Harici model değildir.

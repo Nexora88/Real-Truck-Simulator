@@ -1,7 +1,7 @@
 import { chromium, devices } from 'playwright';
 
 const baseURL = 'http://127.0.0.1:4173';
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
 const failures = [];
 
 async function smoke(name, contextOptions) {
